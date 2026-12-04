@@ -63,6 +63,10 @@ function Header() {
               Browse Cars
             </Link>
 
+            <Link to="/enquiry" className="btn-gold btn-sm-gold d-none d-lg-inline-flex header-cta">
+              Book Enquiry <i className="bi bi-calendar-check"></i>
+            </Link>
+
             <button
               type="button"
               className="menu-toggle d-lg-none"

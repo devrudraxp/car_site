@@ -251,6 +251,18 @@ button {
   font-size: 0.86rem;
 }
 
+.header-cta {
+  background: var(--gold);
+  color: #fff;
+  border-color: var(--gold);
+}
+
+.header-cta:hover {
+  background: var(--gold-dark);
+  border-color: var(--gold-dark);
+  color: #fff;
+}
+
 .link-arrow {
   display: inline-flex;
   align-items: center;
