@@ -40,7 +40,7 @@ function About() {
   return (
     <>
       <section
-        className="page-hero"
+        className="page-hero animate-fade-in"
         style={{ backgroundImage: "url('/images/about.jpg')" }}
       >
         <div className="container">
@@ -61,13 +61,13 @@ function About() {
         <div className="container">
           <div className="row g-5 align-items-center">
             <div className="col-lg-6">
-              <img
-                src="/images/interior.jpg"
-                alt="Luxury car interior at CAR CONCEPT"
-                className="w-100"
-                style={{ border: '1px solid var(--border)' }}
-                loading="lazy"
-              />
+                <img
+                  src="/images/interior.jpg"
+                  alt="Luxury car interior at CAR CONCEPT"
+                  className="w-100 animate-float"
+                  style={{ border: '1px solid var(--border)' }}
+                  loading="lazy"
+                />
             </div>
 
             <div className="col-lg-6">
@@ -84,7 +84,7 @@ function About() {
               </p>
               <p className="section-text">
                 Today our showroom houses a curated collection of SUVs, sedans, sports
-                cars and electric vehicles from the world&apos;s most respected brands.
+                cars and electric vehicles from the world's most respected brands.
                 The collection has grown, but the idea has not changed. Every person who
                 walks through our doors is treated like a guest, not a target.
               </p>
@@ -128,7 +128,7 @@ function About() {
                 </div>
                 <span className="eyebrow mb-2">Our Vision</span>
                 <h2 className="section-title" style={{ fontSize: '2rem' }}>
-                  India&apos;s Most Trusted Car House
+                  India's Most Trusted Car House
                 </h2>
                 <p className="card-text">
                   To be the first name people think of when they picture a premium car
@@ -140,8 +140,8 @@ function About() {
           </div>
 
           <div className="row g-4 mt-1">
-            {values.map((value) => (
-              <div className="col-lg-4 col-md-6" key={value.title}>
+            {values.map((value, index) => (
+              <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`} key={value.title}>
                 <div className="glass-card">
                   <div className="icon-box">
                     <i className={value.icon}></i>
@@ -222,13 +222,13 @@ function About() {
                 From a six-car studio to a flagship showroom, every year has been built
                 on the trust of our customers.
               </p>
-              <img
-                src="/images/detail-headlight.jpg"
-                alt="Luxury car headlight detail"
-                className="w-100 mt-3"
-                style={{ border: '1px solid var(--border)' }}
-                loading="lazy"
-              />
+                <img
+                  src="/images/interior.jpg"
+                  alt="Luxury car headlight detail"
+                  className="w-100 mt-3"
+                  style={{ border: '1px solid var(--border)' }}
+                  loading="lazy"
+                />
             </div>
 
             <div className="col-lg-7">

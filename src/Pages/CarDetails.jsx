@@ -32,7 +32,7 @@ function CarDetails() {
     )
   }
 
-  const gallery = [car.image, '/images/interior.jpg', '/images/detail-headlight.jpg']
+  const gallery = [car.image, '/images/urban-suv.jpg', '/images/interior.jpg']
 
   const specItems = [
     { label: 'Engine', value: car.engine },
@@ -42,9 +42,9 @@ function CarDetails() {
     { label: 'Fuel Type', value: car.fuel },
     { label: 'Transmission', value: car.transmission },
     { label: 'Seating', value: `${car.seats} Seats` },
-    { label: 'Drive', value: car.drive },
+    { label: 'Drive', value: car.drive || 'Not specified' },
     { label: 'Model Year', value: car.year },
-    { label: 'Efficiency', value: car.mileage },
+    { label: 'Mileage', value: `${car.mileage} km/l` },
   ]
 
   let relatedCars = cars.filter(
@@ -57,7 +57,7 @@ function CarDetails() {
 
   return (
     <>
-      <section className="section pt-5">
+      <section className="section pt-5 animate-fade-in">
         <div className="container">
           <div className="breadcrumb-row">
             <Link to="/">Home</Link>
@@ -69,20 +69,18 @@ function CarDetails() {
 
           <div className="row g-5">
             <div className="col-lg-7">
-              <img
-                src={activeImage}
-                alt={`${car.brand} ${car.name}`}
-                className="detail-main-img"
-              />
+                <img
+                  src={activeImage}
+                  alt={`${car.brand} ${car.name}`}
+                  className="detail-main-img animate-float"
+                />
 
               <div className="gallery-thumbs">
                 {gallery.map((image, index) => (
                   <button
                     key={index}
                     type="button"
-                    className={
-                      activeImage === image ? 'gallery-thumb active' : 'gallery-thumb'
-                    }
+                    className={`gallery-thumb ${activeImage === image ? 'active' : ''} animate-fade-in-up stagger-${(index % 4) + 1}`}
                     onClick={() => setActiveImage(image)}
                   >
                     <img src={image} alt={`${car.name} view ${index + 1}`} />
@@ -114,7 +112,7 @@ function CarDetails() {
 
               <div className="d-flex align-items-center justify-content-between border-top border-bottom py-3 my-4" style={{ borderColor: 'var(--border)' }}>
                 <span className="small-caps text-muted-light">Starting At</span>
-                <span className="detail-price">${car.price.toLocaleString('en-US')}</span>
+                <span className="detail-price">₹ {car.price.toFixed(2)} Lakh</span>
               </div>
 
               <div className="d-flex flex-column flex-sm-row gap-3">
@@ -154,7 +152,7 @@ function CarDetails() {
                   </div>
                   <div className="spec-item">
                     <div className="spec-label">Drivetrain</div>
-                    <div className="spec-value">{car.drive}</div>
+                    <div className="spec-value">{car.drive || 'Not specified'}</div>
                   </div>
                 </div>
               </div>
@@ -206,8 +204,7 @@ function CarDetails() {
                   <div>
                     <h3 className="card-title">Book a Private Test Drive</h3>
                     <p className="card-text mb-3">
-                      Available Monday to Saturday, 10:00 to 19:00 at our Pune
-                      showroom.
+                      Available Monday to Saturday, 10:00 to 19:00 at our Pune showroom.
                     </p>
                     <Link to={`/enquiry?car=${car.id}`} className="link-arrow">
                       Reserve a Slot <i className="bi bi-arrow-right"></i>
@@ -235,8 +232,8 @@ function CarDetails() {
           </div>
 
           <div className="row g-4">
-            {relatedCars.map((item) => (
-              <div className="col-lg-4 col-md-6" key={item.id}>
+            {relatedCars.map((item, index) => (
+              <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`} key={item.id}>
                 <CarCard car={item} />
               </div>
             ))}

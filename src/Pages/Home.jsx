@@ -4,11 +4,11 @@ import CarCard from '../Components/CarCard'
 import CTA from '../Components/CTA'
 
 const categories = [
-  { name: 'SUV', image: '/images/terra-suv.jpg' },
-  { name: 'Sedan', image: '/images/phantom-sedan.jpg' },
-  { name: 'Sports', image: '/images/thunder-sports.jpg' },
-  { name: 'Electric', image: '/images/volt-electric.jpg' },
   { name: 'Hatchback', image: '/images/city-hatch.jpg' },
+  { name: 'SUV', image: '/images/urban-suv.jpg' },
+  { name: 'Sedan', image: '/images/elegance-sedan.jpg' },
+  { name: 'Electric', image: '/images/aero-electric.jpg' },
+  { name: 'MPV', image: '/images/urban-suv.jpg' },
 ].map((category) => ({
   ...category,
   count: cars.filter((car) => car.category === category.name).length,
@@ -61,22 +61,24 @@ const servicesPreview = [
 ]
 
 function Home() {
-  const featuredCars = [...cars].sort((a, b) => b.popularity - a.popularity).slice(0, 3)
+  const featuredCars = [...cars]
+    .sort((a, b) => b.popularity - a.popularity)
+    .slice(0, 3)
 
   return (
     <>
-      <section className="hero">
+      <section className="hero animate-fade-in">
         <div className="container">
           <div className="row align-items-center g-5">
             <div className="col-lg-6">
-              <span className="hero-eyebrow">Premium cars, honestly priced</span>
+              <span className="hero-eyebrow">Premium Indian cars, honestly priced</span>
 
               <h1 className="hero-title">
                 Find the car that <span className="text-gold">fits your life.</span>
               </h1>
 
               <p className="hero-text">
-                Browse a hand-picked range of premium cars, compare them side by
+                Browse a hand-picked range of premium Indian cars, compare them side by
                 side and reserve your favourite in minutes. No pressure, no hidden
                 fees.
               </p>
@@ -100,16 +102,18 @@ function Home() {
             <div className="col-lg-6">
               <div className="hero-media">
                 <img
-                  src="/images/hero.jpg"
-                  alt="Performance car on a mountain road at sunset"
+                  src="/images/urban-suv.jpg"
+                  alt="Premium Indian SUV on a city road"
                   className="hero-image"
+                  loading="eager"
+                  decoding="async"
                 />
 
                 <div className="hero-proof">
                   <div className="hero-proof-avatars">
-                    <img src="/images/avatar-aarav.jpg" alt="" />
-                    <img src="/images/avatar-sara.jpg" alt="" />
-                    <img src="/images/avatar-rohan.jpg" alt="" />
+                    <img src="/images/avatar-aarav.jpg" alt="Customer avatar Aarav" loading="lazy" />
+                    <img src="/images/avatar-sara.jpg" alt="Customer avatar Sara" loading="lazy" />
+                    <img src="/images/avatar-rohan.jpg" alt="Customer avatar Rohan" loading="lazy" />
                   </div>
                   <div className="hero-proof-text">
                     <span className="stars">
@@ -144,8 +148,8 @@ function Home() {
           </div>
 
           <div className="row g-4">
-            {featuredCars.map((car) => (
-              <div className="col-lg-4 col-md-6" key={car.id}>
+            {featuredCars.map((car, index) => (
+              <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${index + 1}`} key={car.id}>
                 <CarCard car={car} />
               </div>
             ))}
@@ -159,14 +163,14 @@ function Home() {
             <span className="eyebrow">Browse by Type</span>
             <h2 className="section-title">Find Your Category</h2>
             <p className="section-text">
-              From daily hatchbacks to weekend supercars, every category in our
-              showroom is chosen with the same eye for quality.
+              From daily hatchbacks to premium SUVs, every category in our showroom is
+              chosen with the same eye for quality.
             </p>
           </div>
 
           <div className="row g-4 justify-content-center">
-            {categories.map((category) => (
-              <div className="col-lg-4 col-md-6" key={category.name}>
+            {categories.map((category, index) => (
+              <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${index + 1}`} key={category.name}>
                 <Link
                   to={`/products?category=${category.name}`}
                   className="category-tile"
@@ -190,13 +194,13 @@ function Home() {
         <div className="container">
           <div className="row g-5 align-items-center">
             <div className="col-lg-6">
-              <img
-                src="/images/about.jpg"
-                alt="CAR CONCEPT showroom"
-                className="w-100"
-                style={{ border: '1px solid var(--border)' }}
-                loading="lazy"
-              />
+                <img
+                  src="/images/interior.jpg"
+                  alt="CAR CONCEPT showroom interior"
+                  className="w-100"
+                  style={{ border: '1px solid var(--border)' }}
+                  loading="lazy"
+                />
             </div>
 
             <div className="col-lg-6">
@@ -212,8 +216,8 @@ function Home() {
               </p>
 
               <div className="row g-4">
-                {whyChooseUs.map((item) => (
-                  <div className="col-sm-6" key={item.title}>
+                {whyChooseUs.map((item, index) => (
+                  <div className={`col-sm-6 animate-fade-in-up stagger-${index + 1}`} key={item.title}>
                     <div className="icon-box">
                       <i className={item.icon}></i>
                     </div>
@@ -252,8 +256,8 @@ function Home() {
 
       <section className="section">
         <div className="container">
-          <div className="row align-items-end mb-5">
-            <div className="col-lg-8">
+          <div className="row g-5 align-items-center">
+            <div className="col-lg-6">
               <span className="eyebrow">What We Offer</span>
               <h2 className="section-title mb-0">More Than a Showroom</h2>
             </div>
@@ -265,8 +269,8 @@ function Home() {
           </div>
 
           <div className="row g-4">
-            {servicesPreview.map((service) => (
-              <div className="col-lg-3 col-md-6" key={service.title}>
+            {servicesPreview.map((service, index) => (
+              <div className={`col-lg-3 col-md-6 animate-fade-in-up stagger-${index + 1}`} key={service.title}>
                 <div className="glass-card">
                   <div className="icon-box">
                     <i className={service.icon}></i>

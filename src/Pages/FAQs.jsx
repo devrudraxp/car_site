@@ -98,7 +98,7 @@ function FAQs() {
 
   return (
     <>
-      <section className="page-hero" style={{ backgroundImage: "url('/images/phantom-sedan.jpg')" }}>
+      <section className="page-hero animate-fade-in" style={{ backgroundImage: "url('/images/about.jpg')" }}>
         <div className="container">
           <div className="breadcrumb-row">
             <Link to="/">Home</Link>
@@ -132,7 +132,7 @@ function FAQs() {
 
               <div>
                 {visibleFaqs.map((faq, index) => (
-                  <div className="faq-item" key={faq.question}>
+                  <div className={`faq-item animate-fade-in-up stagger-${(index % 4) + 1}`} key={faq.question}>
                     <button
                       type="button"
                       className={openIndex === index ? 'faq-question open' : 'faq-question'}

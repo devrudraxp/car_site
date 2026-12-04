@@ -33,8 +33,9 @@ function Enquiry() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       newErrors.email = 'Please enter a valid email address.'
     }
-    if (form.phone.replace(/\D/g, '').length < 10) {
-      newErrors.phone = 'Please enter a phone number with at least 10 digits.'
+    const digitsOnly = form.phone.replace(/\D/g, '')
+    if (digitsOnly.length < 10) {
+      newErrors.phone = 'Please enter a valid Indian phone number (at least 10 digits, e.g., +91 98765 43210).'
     }
     if (!form.carId) {
       newErrors.carId = 'Please choose the car you are interested in.'
@@ -95,8 +96,9 @@ function Enquiry() {
                   Thank You, {confirmation.name.split(' ')[0]}.
                 </h1>
                 <p className="section-text">
-                  Your enquiry has been recorded. An advisor will contact you via{' '}
-                  {confirmation.preferred.toLowerCase()} within one business day. Your
+                  Your enquiry has been recorded. An advisor will contact you via{
+                    ' '
+                  }{confirmation.preferred.toLowerCase()} within one business day. Your
                   reference number is <span className="text-gold">{confirmation.reference}</span>.
                 </p>
 
@@ -109,7 +111,7 @@ function Enquiry() {
                   </div>
                   <div className="summary-row">
                     <span>Price</span>
-                    <span>${confirmation.car.price.toLocaleString('en-US')}</span>
+                    <span>₹ {confirmation.car.price.toFixed(2)} Lakh</span>
                   </div>
                   <div className="summary-row">
                     <span>Email</span>
@@ -150,8 +152,8 @@ function Enquiry() {
   return (
     <>
       <section
-        className="page-hero"
-        style={{ backgroundImage: "url('/images/volt-electric.jpg')" }}
+        className="page-hero animate-fade-in"
+        style={{ backgroundImage: "url('/images/urban-suv.jpg')" }}
       >
         <div className="container">
           <div className="breadcrumb-row">
@@ -172,7 +174,7 @@ function Enquiry() {
           <div className="row g-5">
             <div className="col-lg-7">
               <span className="eyebrow">Enquiry Form</span>
-              <h2 className="section-title">Let&apos;s Talk Cars</h2>
+              <h2 className="section-title">Let's Talk Cars</h2>
               <p className="section-text mb-4">
                 A dedicated advisor will confirm availability, pricing and test drive
                 options for you.
@@ -242,7 +244,7 @@ function Enquiry() {
                       <option value="">Choose a car</option>
                       {cars.map((car) => (
                         <option key={car.id} value={car.id}>
-                          {car.brand} {car.name} - ${car.price.toLocaleString('en-US')}
+                          {car.brand} {car.name} - ₹ {car.price.toFixed(2)} Lakh
                         </option>
                       ))}
                     </select>
@@ -311,13 +313,13 @@ function Enquiry() {
                     <img
                       src={selectedCar.image}
                       alt={`${selectedCar.brand} ${selectedCar.name}`}
-                      className="w-100 mb-4"
+                      className="w-100 mb-4 animate-float"
                       style={{ border: '1px solid var(--border)' }}
                     />
                     <div className="car-brand">{selectedCar.category}</div>
                     <h3 className="car-name">{selectedCar.name}</h3>
                     <div className="detail-price mb-3">
-                      ${selectedCar.price.toLocaleString('en-US')}
+                      ₹ {selectedCar.price.toFixed(2)} Lakh
                     </div>
 
                     <div className="summary-row">
@@ -366,7 +368,7 @@ function Enquiry() {
                   <i className="bi bi-geo-alt"></i>
                   <div>
                     <h5>Showroom</h5>
-                    <p>Showroom 12, Auto Avenue, Baner, Pune 411045</p>
+                    <p>SB-3, Amrapali Complex, Karlibaug</p>
                   </div>
                 </div>
               </div>

@@ -25,12 +25,12 @@ const services = [
   {
     icon: 'bi bi-cash-coin',
     title: 'Car Financing Information',
-    text: 'Compare loan options from leading lenders with clear EMI examples, tenures and zero hidden charges.',
+    text: 'Compare loan options from leading lenders with clear EMI examples, tenures and zero hidden charges. Starting at 8.5% APR.',
   },
   {
     icon: 'bi bi-shield-check',
     title: 'Insurance Assistance',
-    text: 'Comprehensive cover, zero-depreciation add-ons and renewal reminders handled by our in-house team.',
+    text: 'Comprehensive cover, zero-depreciation add-ons and renewal reminders handled by our in-house team. Compare quotes from four major providers.',
   },
   {
     icon: 'bi bi-headset',
@@ -40,7 +40,7 @@ const services = [
   {
     icon: 'bi bi-file-earmark-text',
     title: 'Vehicle Information Services',
-    text: 'Registration, transfer, RTO paperwork and ownership history checks completed quickly and correctly.',
+    text: 'Registration, transfer, RTO paperwork and ownership history checks completed quickly and correctly. All RTO procedures handled for you.',
   },
 ]
 
@@ -55,8 +55,8 @@ function Services() {
   return (
     <>
       <section
-        className="page-hero"
-        style={{ backgroundImage: "url('/images/interior.jpg')" }}
+        className="page-hero animate-fade-in"
+        style={{ backgroundImage: "url('/images/urban-suv.jpg')" }}
       >
         <div className="container">
           <div className="breadcrumb-row">
@@ -84,8 +84,8 @@ function Services() {
           </div>
 
           <div className="row g-4">
-            {services.map((service) => (
-              <div className="col-lg-3 col-md-6" key={service.title}>
+            {services.map((service, index) => (
+              <div className={`col-lg-3 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`} key={service.title}>
                 <div className="glass-card d-flex flex-column">
                   <div className="icon-box">
                     <i className={service.icon}></i>
@@ -118,8 +118,8 @@ function Services() {
           </div>
 
           <div className="row g-4">
-            {steps.map((step) => (
-              <div className="col-lg-3 col-md-6" key={step.number}>
+            {steps.map((step, index) => (
+              <div className={`col-lg-3 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`} key={step.number}>
                 <div className="glass-card">
                   <div className="stat-number mb-3">{step.number}</div>
                   <h3 className="card-title">{step.title}</h3>
@@ -145,7 +145,7 @@ function Services() {
               <ul className="feature-list mt-4" style={{ gridTemplateColumns: '1fr' }}>
                 <li>
                   <i className="bi bi-check2-circle"></i>
-                  <span>Loans from 8.5% APR with flexible tenures</span>
+                  <span>Loans from 8.5% APR with flexible tenures (1-7 years)</span>
                 </li>
                 <li>
                   <i className="bi bi-check2-circle"></i>
@@ -153,7 +153,7 @@ function Services() {
                 </li>
                 <li>
                   <i className="bi bi-check2-circle"></i>
-                  <span>Exchange value calculated on the spot</span>
+                  <span>Exchange value calculated on the spot for your old car</span>
                 </li>
               </ul>
               <Link to="/contact" className="btn-gold mt-4">
@@ -171,11 +171,11 @@ function Services() {
                 </div>
                 <div className="summary-row">
                   <span>Car price</span>
-                  <span>$88,000</span>
+                  <span>₹ 15.00 Lakh</span>
                 </div>
                 <div className="summary-row">
                   <span>Deposit (20%)</span>
-                  <span>$17,600</span>
+                  <span>₹ 3.00 Lakh</span>
                 </div>
                 <div className="summary-row">
                   <span>Loan term</span>
@@ -187,7 +187,7 @@ function Services() {
                 </div>
                 <div className="summary-row">
                   <span>Estimated monthly payment</span>
-                  <span className="text-gold">$1,442</span>
+                  <span className="text-gold">₹ 24,500</span>
                 </div>
                 <p className="form-note mt-3 mb-0">
                   Sample figures for illustration only. Your final quote depends on the

@@ -9,6 +9,7 @@ const navLinks = [
   { name: 'Services', path: '/services' },
   { name: 'FAQs', path: '/faqs' },
   { name: 'Contact', path: '/contact' },
+  { name: 'Testimonials', path: '/testimonials' },
 ]
 
 function Header() {
@@ -33,10 +34,10 @@ function Header() {
       <div className="container">
         <div className="nav-inner">
           <Link to="/" className="logo">
-            <span className="logo-mark">CC</span>
+            <span className="logo-mark">CAR</span>
             <span className="logo-text">
               <span className="logo-title">CAR CONCEPT</span>
-              <span className="logo-sub">Premium Automobiles</span>
+              <span className="logo-sub">Premium Indian Automobiles</span>
             </span>
           </Link>
 
@@ -45,9 +46,7 @@ function Header() {
               <NavLink
                 key={link.path}
                 to={link.path}
-                className={({ isActive }) =>
-                  isActive ? 'nav-item active' : 'nav-item'
-                }
+                className={({ isActive }) => isActive ? 'nav-item active' : 'nav-item'}
               >
                 {link.name}
               </NavLink>
@@ -80,9 +79,7 @@ function Header() {
             <NavLink
               key={link.path}
               to={link.path}
-              className={({ isActive }) =>
-                isActive ? 'mobile-link active' : 'mobile-link'
-              }
+              className={({ isActive }) => isActive ? 'mobile-link active' : 'mobile-link'}
             >
               {link.name}
             </NavLink>

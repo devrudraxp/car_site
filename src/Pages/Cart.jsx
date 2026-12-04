@@ -5,7 +5,7 @@ function Cart() {
   const { lines, total, updateQty, removeFromCart, clearCart } = useCart()
 
   return (
-    <section className="section cart-page">
+    <section className="section cart-page animate-fade-in">
       <div className="container">
         <div className="breadcrumb-row">
           <Link to="/">Home</Link>
@@ -33,8 +33,8 @@ function Cart() {
           <div className="row g-4">
             <div className="col-lg-8">
               <div className="cart-list">
-                {lines.map((car) => (
-                  <div className="cart-item" key={car.id}>
+                {lines.map((car, index) => (
+                  <div className={`cart-item animate-fade-in-up stagger-${(index % 4) + 1}`} key={car.id}>
                     <img
                       src={car.image}
                       alt={`${car.brand} ${car.name}`}
@@ -45,7 +45,7 @@ function Cart() {
                       <div className="car-brand">{car.brand}</div>
                       <h3 className="car-name">{car.name}</h3>
                       <div className="car-price">
-                        ${car.price.toLocaleString('en-US')}
+                        ₹ {car.price.toFixed(2)} Lakh
                       </div>
 
                       <div className="cart-qty">
@@ -71,7 +71,7 @@ function Cart() {
 
                     <div className="cart-item-end">
                       <div className="cart-line-total">
-                        ${(car.price * car.qty).toLocaleString('en-US')}
+                        ₹ {(car.price * car.qty).toFixed(2)} Lakh
                       </div>
                       <button
                         type="button"
@@ -111,7 +111,7 @@ function Cart() {
                 </div>
                 <div className="summary-row">
                   <span>Subtotal</span>
-                  <span>${total.toLocaleString('en-US')}</span>
+                  <span>₹ {total.toFixed(2)} Lakh</span>
                 </div>
 
                 <Link to="/enquiry" className="btn-gold w-100 mt-4">

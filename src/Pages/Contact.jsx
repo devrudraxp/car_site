@@ -38,8 +38,9 @@ function Contact() {
     if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(form.email)) {
       newErrors.email = 'Please enter a valid email address.'
     }
-    if (form.phone.replace(/\D/g, '').length < 10) {
-      newErrors.phone = 'Please enter a valid phone number (at least 10 digits).'
+    const digitsOnly = form.phone.replace(/\D/g, '')
+    if (digitsOnly.length < 10) {
+      newErrors.phone = 'Please enter a valid Indian phone number (at least 10 digits, e.g., +91 98765 43210).'
     }
     if (!form.subject) {
       newErrors.subject = 'Please choose a subject.'
@@ -70,8 +71,8 @@ function Contact() {
   return (
     <>
       <section
-        className="page-hero"
-        style={{ backgroundImage: "url('/images/urban-suv.jpg')" }}
+        className="page-hero animate-fade-in"
+        style={{ backgroundImage: "url('/images/about.jpg')" }}
       >
         <div className="container">
           <div className="breadcrumb-row">
@@ -142,7 +143,7 @@ function Contact() {
 
                   <div className="col-md-6">
                     <label className="form-label" htmlFor="phone">
-                      Phone Number *
+                      Contact Number *
                     </label>
                     <input
                       id="phone"
@@ -167,7 +168,7 @@ function Contact() {
                       value={form.subject}
                       onChange={handleChange}
                     >
-                      <option value="">Select a subject</option>
+                      <option value="">Choose a subject</option>
                       {subjects.map((subject) => (
                         <option key={subject} value={subject}>
                           {subject}
@@ -178,15 +179,15 @@ function Contact() {
                   </div>
 
                   <div className="col-12">
-                    <label className="form-label" htmlFor="message">
+                    <label className="form-label d-block">
                       Message *
                     </label>
                     <textarea
                       id="message"
                       name="message"
-                      rows="5"
-                      className={errors.message ? 'form-control input-error' : 'form-control'}
-                      placeholder="Tell us what you are looking for..."
+                      rows="4"
+                      className="form-control"
+                      placeholder="Write your message here..."
                       value={form.message}
                       onChange={handleChange}
                     ></textarea>
@@ -195,8 +196,12 @@ function Contact() {
 
                   <div className="col-12">
                     <button type="submit" className="btn-gold">
-                      Send Message <i className="bi bi-send"></i>
+                      Submit Enquiry <i className="bi bi-arrow-right"></i>
                     </button>
+                    <p className="form-note mt-3 mb-0">
+                      <i className="bi bi-lock me-2"></i>
+                      Your details stay private and are only used to answer this enquiry.
+                    </p>
                   </div>
                 </div>
               </form>
@@ -204,31 +209,20 @@ function Contact() {
 
             <div className="col-lg-5">
               <div className="glass-card">
-                <span className="eyebrow">Showroom</span>
-                <h2 className="section-title" style={{ fontSize: '1.8rem' }}>
-                  Visit CAR CONCEPT
-                </h2>
-
                 <div className="contact-info-item">
                   <i className="bi bi-geo-alt"></i>
                   <div>
-                    <h5>Address</h5>
-                    <p>
-                      Showroom 12, Auto Avenue,
-                      <br />
-                      Baner, Pune 411045, India
-                    </p>
+                    <h5>Showroom</h5>
+                    <p>SB-3, Amrapali Complex, Karlibaug</p>
                   </div>
                 </div>
-
                 <div className="contact-info-item">
                   <i className="bi bi-telephone"></i>
                   <div>
-                    <h5>Phone</h5>
+                    <h5>Call Us</h5>
                     <p>+91 98765 43210</p>
                   </div>
                 </div>
-
                 <div className="contact-info-item">
                   <i className="bi bi-envelope"></i>
                   <div>
@@ -236,44 +230,28 @@ function Contact() {
                     <p>hello@carconcept.com</p>
                   </div>
                 </div>
-
                 <div className="contact-info-item border-0 pb-0">
                   <i className="bi bi-clock"></i>
                   <div>
-                    <h5>Opening Hours</h5>
-                    <p>
-                      Monday - Saturday: 10:00 - 19:00
-                      <br />
-                      Sunday: By appointment only
-                    </p>
+                    <h5>Showroom Hours</h5>
+                    <p>Mon - Sat, 10:00 to 19:00</p>
                   </div>
                 </div>
-
-                <div className="social-links mt-4">
-                  <a href="https://instagram.com" className="social-link" aria-label="Instagram">
-                    <i className="bi bi-instagram"></i>
-                  </a>
-                  <a href="https://facebook.com" className="social-link" aria-label="Facebook">
-                    <i className="bi bi-facebook"></i>
-                  </a>
-                  <a href="https://youtube.com" className="social-link" aria-label="YouTube">
-                    <i className="bi bi-youtube"></i>
-                  </a>
-                  <a href="https://linkedin.com" className="social-link" aria-label="LinkedIn">
-                    <i className="bi bi-linkedin"></i>
-                  </a>
-                </div>
               </div>
+
+              <Link to="/services" className="btn-gold w-100 mt-3">
+                View Our Services <i className="bi bi-arrow-right"></i>
+              </Link>
             </div>
           </div>
         </div>
       </section>
 
       <CTA
-        title="Looking for a Specific Car?"
-        text="Send us the model you have in mind and we will check availability, pricing and delivery timelines for you."
-        buttonText="Car Enquiry"
-        buttonLink="/enquiry"
+        title="Visit Us Today"
+        text="Come experience premium Indian automobiles at our Pune showroom. Book a private viewing with our advisors."
+        buttonText="Book a Visit"
+        buttonLink="/contact"
       />
     </>
   )

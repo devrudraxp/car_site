@@ -12,14 +12,16 @@ function estimateMonthly(price) {
 function CarCard({ car }) {
   const { addToCart } = useCart()
 
+  const priceInLakh = car.price
+  const priceDisplay = `${priceInLakh.toFixed(2)} Lakh`
+
   return (
     <article className="car-card">
       <div className="car-card-img">
-        <img src={car.image} alt={`${car.brand} ${car.name}`} loading="lazy" />
+        <img src={car.image} alt={`${car.brand} ${car.name}`} loading="lazy" onError={(event) => { event.target.src = '/images/urban-suv.jpg'; }} />
         <span className="car-badge">{car.category}</span>
         <span className="car-rating">
-          <i className="bi bi-star-fill"></i>
-          {car.rating.toFixed(1)}
+          <i className="bi bi-star-fill"></i>{car.rating.toFixed(1)}
         </span>
       </div>
 
@@ -28,24 +30,21 @@ function CarCard({ car }) {
         <h3 className="car-name">{car.name}</h3>
 
         <div className="car-price-row">
-          <div className="car-price">${car.price.toLocaleString('en-US')}</div>
+          <div className="car-price">{car.price_currency} {priceDisplay}</div>
           <span className="car-emi">
-            est. ${estimateMonthly(car.price).toLocaleString('en-US')}/mo
+            est. ₹{estimateMonthly(priceInLakh * 100000).toLocaleString('en-US')}/mo
           </span>
         </div>
 
         <div className="car-specs">
           <span>
-            <i className="bi bi-fuel-pump"></i>
-            {car.fuel}
+            <i className="bi bi-fuel-pump"></i>{car.fuel}
           </span>
           <span>
-            <i className="bi bi-people"></i>
-            {car.seats} Seats
+            <i className="bi bi-people"></i>{car.seats} Seats
           </span>
           <span>
-            <i className="bi bi-speedometer2"></i>
-            {car.acceleration}
+            <i className="bi bi-speedometer2"></i>{car.acceleration}
           </span>
         </div>
 

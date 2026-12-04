@@ -4,7 +4,7 @@ import cars from '../Data/cars'
 import CarCard from '../Components/CarCard'
 import CTA from '../Components/CTA'
 
-const categoryOptions = ['All', 'SUV', 'Sedan', 'Sports', 'Electric', 'Hatchback']
+const categoryOptions = ['All', 'Hatchback', 'SUV', 'Sedan', 'Electric', 'MPV']
 
 function Products() {
   const [searchParams] = useSearchParams()
@@ -12,7 +12,7 @@ function Products() {
 
   const [search, setSearch] = useState('')
   const [category, setCategory] = useState(startingCategory)
-  const [maxPrice, setMaxPrice] = useState(350000)
+  const [maxPrice, setMaxPrice] = useState(35)
   const [sortBy, setSortBy] = useState('popular')
 
   const filteredCars = cars
@@ -34,15 +34,15 @@ function Products() {
   const resetFilters = () => {
     setSearch('')
     setCategory('All')
-    setMaxPrice(350000)
+    setMaxPrice(35)
     setSortBy('popular')
   }
 
   return (
     <>
       <section
-        className="page-hero"
-        style={{ backgroundImage: "url('/images/hero.jpg')" }}
+        className="page-hero animate-fade-in"
+        style={{ backgroundImage: "url('/images/urban-suv.jpg')" }}
       >
         <div className="container">
           <div className="breadcrumb-row">
@@ -52,8 +52,8 @@ function Products() {
           </div>
           <h1 className="page-hero-title">The Collection</h1>
           <p className="page-hero-text">
-            Explore our full range of premium cars. Use the filters to narrow the
-            list by body style, budget or name.
+            Explore our full range of premium Indian cars. Use the filters to narrow
+            the list by body style, budget or name.
           </p>
         </div>
       </section>
@@ -80,27 +80,25 @@ function Products() {
 
               <div className="col-lg-4">
                 <label className="form-label" htmlFor="price-range">
-                  Maximum Price: ${maxPrice.toLocaleString('en-US')}
+                  Maximum Price: ₹{maxPrice.toFixed(2)} Lakh
                 </label>
                 <input
                   id="price-range"
                   type="range"
-                  min="25000"
-                  max="350000"
-                  step="5000"
+                  min="5"
+                  max="50"
+                  step="1"
                   value={maxPrice}
                   onChange={(event) => setMaxPrice(Number(event.target.value))}
                 />
                 <div className="d-flex justify-content-between form-note">
-                  <span>$25,000</span>
-                  <span>$350,000</span>
+                  <span>₹5 Lakh</span>
+                  <span>₹50 Lakh</span>
                 </div>
               </div>
 
               <div className="col-lg-3">
-                <label className="form-label" htmlFor="sort-by">
-                  Sort By
-                </label>
+                <label className="form-label" htmlFor="sort-by">Sort By</label>
                 <select
                   id="sort-by"
                   className="form-select"
@@ -143,8 +141,8 @@ function Products() {
 
           {filteredCars.length > 0 ? (
             <div className="row g-4">
-              {filteredCars.map((car) => (
-                <div className="col-lg-4 col-md-6" key={car.id}>
+              {filteredCars.map((car, index) => (
+                <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`} key={car.id}>
                   <CarCard car={car} />
                 </div>
               ))}

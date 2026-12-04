@@ -56,6 +56,7 @@ function Footer() {
             <Link to="/about" className="footer-link">About Us</Link>
             <Link to="/faqs" className="footer-link">FAQs</Link>
             <Link to="/contact" className="footer-link">Contact</Link>
+            <Link to="/testimonials" className="footer-link">Testimonials</Link>
           </div>
 
           <div className="col-lg-2 col-md-6 col-6">
@@ -72,11 +73,11 @@ function Footer() {
             <h5 className="footer-heading">Stay in Touch</h5>
             <div className="footer-contact">
               <i className="bi bi-geo-alt"></i>
-              <span>Showroom 12, Auto Avenue, Baner, Pune 411045, India</span>
+              <span>SB-3, Amrapali Complex, Karlibaug</span>
             </div>
             <div className="footer-contact">
               <i className="bi bi-telephone"></i>
-              <span>+91 98765 43210</span>
+              <span>+91 63555 08754</span>
             </div>
             <div className="footer-contact">
               <i className="bi bi-envelope"></i>
