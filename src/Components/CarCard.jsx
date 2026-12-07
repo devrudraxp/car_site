@@ -18,7 +18,16 @@ function CarCard({ car }) {
   return (
     <article className="car-card">
       <div className="car-card-img">
-        <img src={car.image} alt={`${car.brand} ${car.name}`} loading="lazy" onError={(event) => { event.target.src = '/images/urban-suv.jpg'; }} />
+        <img
+          src={car.image}
+          alt={`${car.brand} ${car.name} ${car.category}`}
+          loading="lazy"
+          width="400"
+          height="260"
+          onError={(event) => {
+            event.target.src = '/images/urban-suv.jpg'
+          }}
+        />
         <span className="car-badge">{car.category}</span>
         <span className="car-rating">
           <i className="bi bi-star-fill"></i>{car.rating.toFixed(1)}

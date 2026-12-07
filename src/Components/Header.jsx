@@ -10,6 +10,7 @@ const navLinks = [
   { name: 'FAQs', path: '/faqs' },
   { name: 'Contact', path: '/contact' },
   { name: 'Testimonials', path: '/testimonials' },
+  { name: 'Gallery', path: '/gallery' },
 ]
 
 function Header() {

@@ -113,13 +113,18 @@ function Home() {
                   className="hero-image"
                   loading="eager"
                   decoding="async"
+                  width="600"
+                  height="400"
                 />
 
                 <div className="hero-proof">
                   <div className="hero-proof-avatars">
-                    <img src="/images/avatar-aarav.jpg" alt="Customer avatar Aarav" loading="lazy" />
-                    <img src="/images/avatar-sara.jpg" alt="Customer avatar Sara" loading="lazy" />
-                    <img src="/images/avatar-rohan.jpg" alt="Customer avatar Rohan" loading="lazy" />
+                    <img src="/images/avatar-aarav.jpg" alt="Customer avatar Aarav" loading="lazy" width="44" height="44" />
+                    <img src="/images/avatar-sara.jpg" alt="Customer avatar Sara" loading="lazy" width="44" height="44" />
+                    <img src="/images/avatar-rohan.jpg" alt="Customer avatar Rohan" loading="lazy" width="44" height="44" />
+                    <img src="/images/avatar-ananya.jpg" alt="Customer avatar Ananya" loading="lazy" width="44" height="44" />
+                    <img src="/images/avatar-meera.jpg" alt="Customer avatar Meera" loading="lazy" width="44" height="44" />
+                    <img src="/images/avatar-vikram.jpg" alt="Customer avatar Vikram" loading="lazy" width="44" height="44" />
                   </div>
                   <div className="hero-proof-text">
                     <span className="stars">

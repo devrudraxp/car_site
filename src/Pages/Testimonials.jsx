@@ -7,6 +7,7 @@ const testimonials = [
     city: 'Pune',
     car: 'Maruti Suzuki Swift',
     rating: 5,
+    avatar: '/images/avatar-aarav.jpg',
     text: 'Best experience buying my first car. The team was professional, transparent, and never pressured me. The paperwork was completed in a single day.',
   },
   {
@@ -14,6 +15,7 @@ const testimonials = [
     city: 'Mumbai',
     car: 'Tata Safari',
     rating: 5,
+    avatar: '/images/avatar-sara.jpg',
     text: 'Finally, a car dealer who respects your time. The consultation was honest, the car was exactly as described, and the financing was straightforward.',
   },
   {
@@ -21,6 +23,7 @@ const testimonials = [
     city: 'Bangalore',
     car: 'Mahindra XUV700',
     rating: 4,
+    avatar: '/images/avatar-vikram.jpg',
     text: 'Great collection of Indian premium cars. My XUV700 was inspected thoroughly and delivered on time. Highly recommended for anyone in Bangalore.',
   },
   {
@@ -28,6 +31,7 @@ const testimonials = [
     city: 'Delhi',
     car: 'Hyundai Creta',
     rating: 5,
+    avatar: '/images/avatar-ananya.jpg',
     text: 'Purchased the Creta last month and the after-sales service has been excellent. My advisor calls regularly to check on things.',
   },
   {
@@ -35,6 +39,7 @@ const testimonials = [
     city: 'Chennai',
     car: 'Toyota Fortuner',
     rating: 5,
+    avatar: '/images/avatar-meera.jpg',
     text: 'The Fortuner I bought last year is still running like new. The lifetime support promise is not just marketing — the team actually delivers on it.',
   },
 ]
@@ -89,20 +94,18 @@ function Testimonials() {
                   </p>
 
                   <div className="d-flex align-items-center gap-3 mt-auto pt-3 border-top" style={{ borderColor: 'var(--border)' }}>
-                    <div
-                      className="rounded-circle d-grid place-items-center"
+                    <img
+                      src={item.avatar}
+                      alt={`${item.name} avatar`}
+                      className="rounded-circle"
                       style={{
                         width: 44,
                         height: 44,
-                        background: 'var(--accent-soft)',
-                        color: 'var(--accent)',
-                        fontWeight: 700,
-                        fontSize: '1.05rem',
+                        objectFit: 'cover',
                         border: '1px solid rgba(59,130,246,0.3)',
                       }}
-                    >
-                      {item.name.charAt(0)}
-                    </div>
+                      loading="lazy"
+                    />
                     <div>
                       <div className="fw-bold" style={{ color: 'var(--ink)' }}>
                         {item.name}

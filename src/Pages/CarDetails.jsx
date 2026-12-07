@@ -32,7 +32,11 @@ function CarDetails() {
     )
   }
 
-  const gallery = [car.image, '/images/urban-suv.jpg', '/images/interior.jpg']
+  const gallery = [
+    car.image,
+    '/images/detail-headlight.jpg',
+    '/images/interior.jpg',
+  ]
 
   const specItems = [
     { label: 'Engine', value: car.engine },
@@ -71,8 +75,11 @@ function CarDetails() {
             <div className="col-lg-7">
                 <img
                   src={activeImage}
-                  alt={`${car.brand} ${car.name}`}
+                  alt={`${car.brand} ${car.name} main view`}
                   className="detail-main-img animate-float"
+                  loading="eager"
+                  width="800"
+                  height="533"
                 />
 
               <div className="gallery-thumbs">
@@ -83,7 +90,16 @@ function CarDetails() {
                     className={`gallery-thumb ${activeImage === image ? 'active' : ''} animate-fade-in-up stagger-${(index % 4) + 1}`}
                     onClick={() => setActiveImage(image)}
                   >
-                    <img src={image} alt={`${car.name} view ${index + 1}`} />
+                    <img
+                      src={image}
+                      alt={`${car.name} view ${index + 1}`}
+                      loading="lazy"
+                      width="100"
+                      height="75"
+                      onError={(event) => {
+                        event.target.src = '/images/urban-suv.jpg'
+                      }}
+                    />
                   </button>
                 ))}
               </div>

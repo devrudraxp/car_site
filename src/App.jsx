@@ -16,6 +16,7 @@ import Contact from './Pages/Contact'
 import Enquiry from './Pages/Enquiry'
 import Cart from './Pages/Cart'
 import Testimonials from './Pages/Testimonials'
+import Gallery from './Pages/Gallery'
 
 function App() {
   const [isLoading, setIsLoading] = useState(true)
@@ -38,6 +39,7 @@ function App() {
             <Route path="/enquiry" element={<Enquiry />} />
             <Route path="/cart" element={<Cart />} />
             <Route path="/testimonials" element={<Testimonials />} />
+            <Route path="/gallery" element={<Gallery />} />
           </Routes>
         </main>
 

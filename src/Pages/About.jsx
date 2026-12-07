@@ -41,7 +41,7 @@ function About() {
     <>
       <section
         className="page-hero animate-fade-in"
-        style={{ backgroundImage: "url('/images/terra-suv.jpg')" }}
+        style={{ backgroundImage: "url('/images/about.jpg')" }}
       >
         <div className="container">
           <div className="breadcrumb-row">

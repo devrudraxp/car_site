@@ -1340,26 +1340,40 @@ const cars = [
 ]
 
 const brandImages = {
-  'Hyundai Creta': '/images/urban-suv.jpg',
-  'Hyundai Venue': '/images/city-hatch.jpg',
-  'Hyundai i20': '/images/city-hatch.jpg',
+  'Rolls-Royce Phantom': '/images/phantom-sedan.jpg',
+  'Rolls-Royce Ghost': '/images/RollRoyal(1).jpeg',
+  'Rolls-Royce Cullinan': '/images/RollRolyal(3).jpeg',
+  'Shift Shift One': '/images/shift (1).jpeg',
+  'Shift Shift Two': '/images/shift2.jpeg',
+  'Shift Shift Three': '/images/shift3.jpeg',
+  'Hyundai Creta': '/images/creata.jpeg',
+  'Hyundai Venue': '/images/hyundia.jpeg',
+  'Hyundai i20': '/images/hyundia2.jpeg',
   'Hyundai Verna': '/images/elegance-sedan.jpg',
+  'Mahindra Scorpio-N': '/images/RangeRover.jpeg',
+  'Mahindra Thar': '/images/thunder-sports.jpg',
+  'Toyota Fortuner': '/images/terra-suv.jpg',
+  'MG Hector': '/images/terra-suv.jpg',
+  'Honda City': '/images/aura.jpeg',
+  'Honda Amaze': '/images/aura2.jpeg',
 }
 
 const categoryImages = {
   Hatchback: '/images/city-hatch.jpg',
   SUV: '/images/urban-suv.jpg',
   Sedan: '/images/elegance-sedan.jpg',
-  Electric: '/images/aero-electric.jpg',
-  MPV: '/images/urban-suv.jpg',
+  Electric: '/images/volt-electric.jpg',
+  MPV: '/images/terra-suv.jpg',
   MUV: '/images/terra-suv.jpg',
 }
 
 cars.forEach((car) => {
-  car.image =
-    brandImages[`${car.brand} ${car.name}`] ||
-    categoryImages[car.category] ||
-    '/images/urban-suv.jpg'
+  if (!car.image) {
+    car.image =
+      brandImages[`${car.brand} ${car.name}`] ||
+      categoryImages[car.category] ||
+      '/images/urban-suv.jpg'
+  }
 })
 
 export default cars
