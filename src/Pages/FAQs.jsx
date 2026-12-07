@@ -98,7 +98,7 @@ function FAQs() {
 
   return (
     <>
-      <section className="page-hero animate-fade-in" style={{ backgroundImage: "url('/images/about.jpg')" }}>
+      <section className="page-hero animate-fade-in" style={{ backgroundImage: "url('/images/elegance-sedan.jpg')" }}>
         <div className="container">
           <div className="breadcrumb-row">
             <Link to="/">Home</Link>

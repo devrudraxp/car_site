@@ -42,8 +42,8 @@ function Products() {
     <>
       <section
         className="page-hero animate-fade-in"
-        style={{ backgroundImage: "url('/images/urban-suv.jpg')" }}
-      >
+        style={{ backgroundImage: "url('/images/terra-suv.jpg')" }}>
+
         <div className="container">
           <div className="breadcrumb-row">
             <Link to="/">Home</Link>

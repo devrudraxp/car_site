@@ -72,8 +72,8 @@ function Contact() {
     <>
       <section
         className="page-hero animate-fade-in"
-        style={{ backgroundImage: "url('/images/about.jpg')" }}
-      >
+        style={{ backgroundImage: "url('/images/interior.jpg')" }}>
+
         <div className="container">
           <div className="breadcrumb-row">
             <Link to="/">Home</Link>

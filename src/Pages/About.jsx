@@ -41,7 +41,7 @@ function About() {
     <>
       <section
         className="page-hero animate-fade-in"
-        style={{ backgroundImage: "url('/images/about.jpg')" }}
+        style={{ backgroundImage: "url('/images/terra-suv.jpg')" }}
       >
         <div className="container">
           <div className="breadcrumb-row">
@@ -83,8 +83,8 @@ function About() {
                 fees, just beautiful cars and honest advice.
               </p>
               <p className="section-text">
-                Today our showroom houses a curated collection of SUVs, sedans, sports
-                cars and electric vehicles from the world's most respected brands.
+                Today our showroom houses a curated collection of SUVs, sedans, hatchbacks
+                and electric vehicles from India's most trusted manufacturers.
                 The collection has grown, but the idea has not changed. Every person who
                 walks through our doors is treated like a guest, not a target.
               </p>

@@ -26,7 +26,7 @@ function LoadingScreen({ isLoading, onComplete }) {
   return (
     <div className={`loading-screen${hidden ? ' hidden' : ''}`}>
       <div className="loading-content">
-        <div className="logo-mark">CAR</div>
+        <div className="logo-mark">CC</div>
         <div className="brand-name">CAR CONCEPT</div>
         <div className="loading-spinner animate-pulse">
           <div className="spinner-circle"></div>

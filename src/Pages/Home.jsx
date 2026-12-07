@@ -67,7 +67,13 @@ function Home() {
 
   return (
     <>
-      <section className="hero animate-fade-in">
+      <section className="hero animate-fade-in"
+        style={{
+          backgroundImage: "url('/images/thunder-sports.jpg')",
+          backgroundSize: "cover",
+          backgroundPosition: "center",
+        }}
+      >
         <div className="container">
           <div className="row align-items-center g-5">
             <div className="col-lg-6">
