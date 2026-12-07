@@ -162,6 +162,105 @@ function Products() {
         </div>
       </section>
 
+      <section className="section section-alt">
+        <div className="container">
+          <div className="section-head-center">
+            <span className="eyebrow">Featured Brands</span>
+            <h2 className="section-title">Premium Selections</h2>
+            <p className="section-text">
+              Explore our curated collection of luxury and premium vehicles from
+              top Indian and international brands.
+            </p>
+          </div>
+
+          <div className="row g-4 justify-content-center">
+            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-1`}>
+              <Link to="/products?category=Sedan" className="brand-tile">
+                <div className="brand-image-wrapper">
+                  <img
+                    src="/images/RollRoyal.jpeg"
+                    alt="Rolls-Royce Phantom"
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                    onError={(event) => {
+                      event.target.src = '/images/urban-suv.jpg'
+                    }}
+                  />
+                  <div className="brand-overlay">
+                    <span className="brand-name">Rolls-Royce</span>
+                    <span className="brand-model">Phantom</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-2`}>
+              <Link to="/products?category=SUV" className="brand-tile">
+                <div className="brand-image-wrapper">
+                  <img
+                    src="/images/hyundia.jpeg"
+                    alt="Hyundai Venue"
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                    onError={(event) => {
+                      event.target.src = '/images/urban-suv.jpg'
+                    }}
+                  />
+                  <div className="brand-overlay">
+                    <span className="brand-name">Hyundai</span>
+                    <span className="brand-model">Venue</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-3`}>
+              <Link to="/products?category=SUV" className="brand-tile">
+                <div className="brand-image-wrapper">
+                  <img
+                    src="/images/creata.jpeg"
+                    alt="Hyundai Creta"
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                    onError={(event) => {
+                      event.target.src = '/images/urban-suv.jpg'
+                    }}
+                  />
+                  <div className="brand-overlay">
+                    <span className="brand-name">Hyundai</span>
+                    <span className="brand-model">Creta</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+
+            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-4`}>
+              <Link to="/products?category=SUV" className="brand-tile">
+                <div className="brand-image-wrapper">
+                  <img
+                    src="/images/RangeRover.jpeg"
+                    alt="Range Rover"
+                    loading="lazy"
+                    width="400"
+                    height="300"
+                    onError={(event) => {
+                      event.target.src = '/images/urban-suv.jpg'
+                    }}
+                  />
+                  <div className="brand-overlay">
+                    <span className="brand-name">Range Rover</span>
+                    <span className="brand-model">Luxury SUV</span>
+                  </div>
+                </div>
+              </Link>
+            </div>
+          </div>
+        </div>
+      </section>
+
       <CTA
         title="Cannot Decide? Let Us Help."
         text="Tell us how you drive and what matters most. Our advisors will shortlist three cars that fit you perfectly."
