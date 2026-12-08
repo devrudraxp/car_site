@@ -1,0 +1,6 @@
+Options -Indexes
+
+# Uploaded files are images only; never execute code from this folder.
+<FilesMatch "\.(php|phtml|phar|php[0-9])$">
+  Require all denied
+</FilesMatch>

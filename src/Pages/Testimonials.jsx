@@ -46,10 +46,10 @@ const testimonials = [
 
 function Testimonials() {
   return (
-    <>
+    < >
       <section
         className="page-hero animate-fade-in"
-        style={{ backgroundImage: "url('/images/aero-electric.jpg')" }}
+        style={{ backgroundImage: 'url(/images/aero-electric.jpg)' }}
       >
         <div className="container">
           <div className="breadcrumb-row">
@@ -126,7 +126,7 @@ function Testimonials() {
         buttonText="Book an Enquiry"
         buttonLink="/enquiry"
       />
-    </>
+    </ >
   )
 }
 

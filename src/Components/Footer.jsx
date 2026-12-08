@@ -104,6 +104,7 @@ function Footer() {
         <div className="footer-bottom">
           <span>&copy; {new Date().getFullYear()} CAR CONCEPT. All rights reserved.</span>
           <span>Mon – Sat, 10:00 – 19:00 · Pune, India</span>
+          <Link to="/admin" className="footer-admin-link">Admin Panel</Link>
         </div>
       </div>
     </footer>

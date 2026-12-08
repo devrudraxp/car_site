@@ -1,0 +1,44 @@
+[
+  {
+    "name": "Hatchback",
+    "slug": "hatchback",
+    "image": "/images/city-hatch.jpg",
+    "description": "Compact, efficient city cars.",
+    "sort_order": 1
+  },
+  {
+    "name": "SUV",
+    "slug": "suv",
+    "image": "/images/urban-suv.jpg",
+    "description": "Space, presence and capability.",
+    "sort_order": 2
+  },
+  {
+    "name": "Sedan",
+    "slug": "sedan",
+    "image": "/images/elegance-sedan.jpg",
+    "description": "Comfort with a driver focus.",
+    "sort_order": 3
+  },
+  {
+    "name": "MPV",
+    "slug": "mpv",
+    "image": "/images/terra-suv.jpg",
+    "description": "Seven-seat family movers.",
+    "sort_order": 4
+  },
+  {
+    "name": "Luxury",
+    "slug": "luxury",
+    "image": "/images/RollRoyal.jpeg",
+    "description": "The finest premium machines.",
+    "sort_order": 5
+  },
+  {
+    "name": "Sports",
+    "slug": "sports",
+    "image": "/images/thunder-sports.jpg",
+    "description": "Performance without compromise.",
+    "sort_order": 6
+  }
+]

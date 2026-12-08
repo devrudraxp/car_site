@@ -9,6 +9,9 @@ const ALL_IMAGES = [
   '/images/avatar-rohan.jpg',
   '/images/avatar-sara.jpg',
   '/images/avatar-vikram.jpg',
+  '/images/BMW.jpeg',
+  '/images/BMW1.jpeg',
+  '/images/BMW3.jpeg',
   '/images/city-hatch.jpg',
   '/images/creata.jpeg',
   '/images/detail-headlight.jpg',
@@ -43,22 +46,25 @@ const AVATAR_IMAGES = [
 ]
 
 const BRAND_IMAGE_MAP = {
-  'Rolls-Royce Phantom': '/images/phantom-sedan.jpg',
-  'Rolls-Royce Ghost': '/images/RollRoyal(1).jpeg',
-  'Rolls-Royce Cullinan': '/images/RollRolyal(3).jpeg',
-  'Shift Shift One': '/images/shift (1).jpeg',
-  'Shift Shift Two': '/images/shift2.jpeg',
-  'Shift Shift Three': '/images/shift3.jpeg',
+  'Maruti Suzuki Swift': '/images/shift2.jpeg',
+  'Maruti Suzuki Baleno': '/images/city-hatch.jpg',
+  'Maruti Suzuki Fronx': '/images/shift3.jpeg',
+  'Maruti Suzuki Brezza': '/images/urban-suv.jpg',
   'Hyundai Creta': '/images/creata.jpeg',
-  'Hyundai Venue': '/images/hyundia.jpeg',
-  'Hyundai i20': '/images/hyundia2.jpeg',
+  'Hyundai Venue': '/images/aero-electric.jpg',
   'Hyundai Verna': '/images/elegance-sedan.jpg',
-  'Mahindra Scorpio-N': '/images/RangeRover.jpeg',
-  'Mahindra Thar': '/images/thunder-sports.jpg',
+  'Kia Carens': '/images/hyundia2.jpeg',
+  'Mahindra Thar': '/images/RangeRover.jpeg',
+  'Mahindra Scorpio-N': '/images/urban-suv.jpg',
+  'Mahindra XUV700': '/images/terra-suv.jpg',
   'Toyota Fortuner': '/images/terra-suv.jpg',
-  'MG Hector': '/images/terra-suv.jpg',
-  'Honda City': '/images/aura.jpeg',
+  'MG Hector': '/images/urban-suv.jpg',
+  'Honda City': '/images/elegance-sedan.jpg',
   'Honda Amaze': '/images/aura2.jpeg',
+  'BMW 3 Series': '/images/BMW3.jpeg',
+  'Mercedes-Benz S-Class': '/images/sport-gt.jpg',
+  'Rolls-Royce Ghost': '/images/RollRoyal.jpeg',
+  'Lamborghini Huracán': '/images/thunder-sports.jpg',
 }
 
 const CATEGORY_IMAGE_MAP = {
@@ -68,6 +74,8 @@ const CATEGORY_IMAGE_MAP = {
   Electric: '/images/volt-electric.jpg',
   MPV: '/images/terra-suv.jpg',
   MUV: '/images/terra-suv.jpg',
+  Luxury: '/images/RollRoyal.jpeg',
+  Sports: '/images/thunder-sports.jpg',
 }
 
 const CATEGORY_BACKGROUND_MAP = {
@@ -77,6 +85,8 @@ const CATEGORY_BACKGROUND_MAP = {
   Electric: '/images/aero-electric.jpg',
   MPV: '/images/terra-suv.jpg',
   MUV: '/images/terra-suv.jpg',
+  Luxury: '/images/RollRoyal.jpeg',
+  Sports: '/images/thunder-sports.jpg',
 }
 
 function getCarImage(brand, name, category) {

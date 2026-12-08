@@ -1,0 +1,12 @@
+Options -Indexes
+
+<IfModule mod_rewrite.c>
+  RewriteEngine On
+  RewriteCond %{HTTP:Authorization} .
+  RewriteRule .* - [E=HTTP_AUTHORIZATION:%{HTTP:Authorization}]
+</IfModule>
+
+# Backend source files are included by PHP only; never served directly.
+<FilesMatch "^(config\.php|config\.local\.php|db\.php|helpers\.php|schema\.sql)$">
+  Require all denied
+</FilesMatch>

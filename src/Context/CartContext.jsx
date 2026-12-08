@@ -1,5 +1,5 @@
 import { createContext, useContext, useEffect, useMemo, useState } from 'react'
-import cars from '../Data/cars'
+import { useCars } from './CarsContext'
 
 const CartContext = createContext(null)
 const STORAGE_KEY = 'car-concept-cart'
@@ -8,30 +8,36 @@ function readStoredCart() {
   try {
     const saved = JSON.parse(localStorage.getItem(STORAGE_KEY) || '[]')
     if (!Array.isArray(saved)) return []
-    return saved.filter(
-      (item) => item && cars.some((car) => car.id === item.id) && item.qty > 0,
-    )
+    return saved
+      .filter((item) => item && typeof item.id === 'string' && Number(item.qty) > 0)
+      .map((item) => ({ id: item.id, qty: Math.max(1, Math.floor(Number(item.qty))) }))
   } catch {
     return []
   }
 }
 
 export function CartProvider({ children }) {
+  const { cars } = useCars()
   const [items, setItems] = useState(readStoredCart)
 
   useEffect(() => {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(items))
+    } catch {
+      // Private browsing / storage full: the cart still works for this session.
+    }
   }, [items])
 
   const addToCart = (carId, qty = 1) => {
+    const amount = Math.max(1, Math.floor(Number(qty) || 1))
     setItems((current) => {
       const existing = current.find((item) => item.id === carId)
       if (existing) {
         return current.map((item) =>
-          item.id === carId ? { ...item, qty: item.qty + qty } : item,
+          item.id === carId ? { ...item, qty: item.qty + amount } : item,
         )
       }
-      return [...current, { id: carId, qty }]
+      return [...current, { id: carId, qty: amount }]
     })
   }
 
@@ -40,12 +46,13 @@ export function CartProvider({ children }) {
   }
 
   const updateQty = (carId, qty) => {
-    if (qty < 1) {
+    const next = Math.floor(Number(qty))
+    if (!Number.isFinite(next) || next < 1) {
       removeFromCart(carId)
       return
     }
     setItems((current) =>
-      current.map((item) => (item.id === carId ? { ...item, qty } : item)),
+      current.map((item) => (item.id === carId ? { ...item, qty: next } : item)),
     )
   }
 
@@ -55,21 +62,27 @@ export function CartProvider({ children }) {
     const lines = items
       .map((item) => {
         const car = cars.find((entry) => entry.id === item.id)
-        return car ? { ...car, qty: item.qty } : null
+        if (!car) return null
+        return { ...car, qty: item.qty, lineTotal: car.price * item.qty }
       })
       .filter(Boolean)
+
+    const count = lines.reduce((sum, line) => sum + line.qty, 0)
+    const subtotal = lines.reduce((sum, line) => sum + line.lineTotal, 0)
 
     return {
       items,
       lines,
-      count: lines.reduce((sum, line) => sum + line.qty, 0),
-      total: lines.reduce((sum, line) => sum + line.price * line.qty, 0),
+      count,
+      subtotal,
+      total: subtotal,
       addToCart,
       removeFromCart,
       updateQty,
       clearCart,
+      qtyOf: (id) => items.find((item) => item.id === id)?.qty || 0,
     }
-  }, [items])
+  }, [items, cars])
 
   return <CartContext.Provider value={value}>{children}</CartContext.Provider>
 }

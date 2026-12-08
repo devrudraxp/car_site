@@ -53,10 +53,11 @@ const steps = [
 
 function Services() {
   return (
-    <>
+    < >
       <section
         className="page-hero animate-fade-in"
-        style={{ backgroundImage: "url('/images/thunder-sports.jpg')" }}>
+        style={{ backgroundImage: 'url(/images/thunder-sports.jpg)' }}
+      >
 
         <div className="container">
           <div className="breadcrumb-row">
@@ -205,7 +206,7 @@ function Services() {
         buttonText="Speak to Our Team"
         buttonLink="/contact"
       />
-    </>
+    </ >
   )
 }
 

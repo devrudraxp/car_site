@@ -1,63 +1,110 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useParams } from 'react-router-dom'
-import cars from '../Data/cars'
 import CarCard from '../Components/CarCard'
 import CTA from '../Components/CTA'
 import { useCart } from '../Context/CartContext'
+import { useCars } from '../Context/CarsContext'
+import { formatPrice } from '../utils/format'
 
 function CarDetails() {
   const { id } = useParams()
-  const { addToCart } = useCart()
-  const [added, setAdded] = useState(false)
+  const { cars, findCar, loading, offline, refresh } = useCars()
+  const { addToCart, qtyOf } = useCart()
 
-  const car = cars.find((item) => item.id === id)
+  const car = findCar(id)
+  const [activeImage, setActiveImage] = useState('')
 
-  const [activeImage, setActiveImage] = useState(car ? car.image : '')
+  const gallery = useMemo(() => {
+    if (!car) return []
+    const list = [
+      car.image,
+      ...(car.gallery || []),
+      '/images/interior.jpg',
+      '/images/detail-headlight.jpg',
+    ].filter(Boolean)
+    return [...new Set(list)].slice(0, 4)
+  }, [car])
+
+  useEffect(() => {
+    if (car) {
+      setActiveImage(car.image)
+    }
+  }, [car?.id, car?.image])
 
   if (!car) {
     return (
-      <section className="section">
-        <div className="container text-center">
-          <i className="bi bi-exclamation-circle text-gold" style={{ fontSize: '2.5rem' }}></i>
-          <h1 className="section-title mt-3">Car Not Found</h1>
-          <p className="section-text mx-auto">
-            The vehicle you are looking for is no longer listed. Browse the full
-            collection to find your next car.
-          </p>
-          <Link to="/products" className="btn-gold mt-3">
-            Back to Collection <i className="bi bi-arrow-right"></i>
-          </Link>
+      <section className="section not-found-state-page">
+        <div className="container">
+          <div className="not-found-state">
+            <div className={`not-found-state-icon ${loading ? 'is-loading' : ''}`}>
+              <i
+                className={`bi ${
+                  loading ? 'bi-arrow-repeat' : offline ? 'bi-cloud-slash' : 'bi-signpost-split'
+                }`}
+              ></i>
+            </div>
+            <span className="eyebrow">
+              {loading ? 'Opening the showroom' : offline ? 'Saved catalogue' : 'Vehicle unavailable'}
+            </span>
+            <h1 className="section-title">
+              {loading
+                ? 'Opening the showroom…'
+                : offline
+                  ? "This car isn't in your saved collection."
+                  : 'This car has left the showroom.'}
+            </h1>
+            <p className="section-text mx-auto">
+              {loading
+                ? 'Fetching the latest catalogue from the showroom.'
+                : offline
+                  ? 'The live showroom is offline right now. You can browse the cars saved on this device, or reconnect to pull the latest stock.'
+                  : 'It may have been sold or removed from the collection. Explore the current showroom for something similar.'}
+            </p>
+
+            {!loading && (
+              <div className="not-found-actions">
+                <Link to="/products" className="btn-gold">
+                  <i className="bi bi-car-front"></i>{' '}
+                  {offline ? 'Browse saved cars' : 'Browse the collection'}
+                </Link>
+                {offline ? (
+                  <button type="button" className="btn-ghost" onClick={refresh}>
+                    <i className="bi bi-arrow-clockwise"></i> Reconnect
+                  </button>
+                ) : (
+                  <Link to="/contact" className="btn-ghost">
+                    <i className="bi bi-chat-dots"></i> Talk to an advisor
+                  </Link>
+                )}
+              </div>
+            )}
+          </div>
         </div>
       </section>
     )
   }
 
-  const gallery = [
-    car.image,
-    '/images/detail-headlight.jpg',
-    '/images/interior.jpg',
-  ]
-
   const specItems = [
-    { label: 'Engine', value: car.engine },
-    { label: 'Power', value: car.power },
-    { label: '0-100 km/h', value: car.acceleration },
-    { label: 'Top Speed', value: car.topSpeed },
-    { label: 'Fuel Type', value: car.fuel },
-    { label: 'Transmission', value: car.transmission },
+    { label: 'Engine', value: car.engine || '—' },
+    { label: 'Power', value: car.power || '—' },
+    { label: '0-100 km/h', value: car.acceleration || '—' },
+    { label: 'Top Speed', value: car.topSpeed || '—' },
+    { label: 'Fuel Type', value: car.fuel || '—' },
+    { label: 'Transmission', value: car.transmission || '—' },
     { label: 'Seating', value: `${car.seats} Seats` },
-    { label: 'Drive', value: car.drive || 'Not specified' },
     { label: 'Model Year', value: car.year },
-    { label: 'Mileage', value: `${car.mileage} km/l` },
+    { label: 'Mileage', value: car.mileage || '—' },
   ]
 
   let relatedCars = cars.filter(
     (item) => item.category === car.category && item.id !== car.id,
   )
   if (relatedCars.length === 0) {
-    relatedCars = cars.filter((item) => item.id !== car.id).slice(0, 3)
+    relatedCars = cars.filter((item) => item.id !== car.id)
   }
   relatedCars = relatedCars.slice(0, 3)
+
+  const inCart = qtyOf(car.id)
 
   return (
     <>
@@ -73,19 +120,22 @@ function CarDetails() {
 
           <div className="row g-5">
             <div className="col-lg-7">
-                <img
-                  src={activeImage}
-                  alt={`${car.brand} ${car.name} main view`}
-                  className="detail-main-img animate-float"
-                  loading="eager"
-                  width="800"
-                  height="533"
-                />
+              <img
+                src={activeImage || car.image}
+                alt={`${car.brand} ${car.name} main view`}
+                className="detail-main-img animate-float"
+                loading="eager"
+                width="800"
+                height="533"
+                onError={(event) => {
+                  event.target.src = '/images/urban-suv.jpg'
+                }}
+              />
 
               <div className="gallery-thumbs">
                 {gallery.map((image, index) => (
                   <button
-                    key={index}
+                    key={image}
                     type="button"
                     className={`gallery-thumb ${activeImage === image ? 'active' : ''} animate-fade-in-up stagger-${(index % 4) + 1}`}
                     onClick={() => setActiveImage(image)}
@@ -128,20 +178,17 @@ function CarDetails() {
 
               <div className="d-flex align-items-center justify-content-between border-top border-bottom py-3 my-4" style={{ borderColor: 'var(--border)' }}>
                 <span className="small-caps text-muted-light">Starting At</span>
-                <span className="detail-price">₹ {car.price.toFixed(2)} Lakh</span>
+                <span className="detail-price">{formatPrice(car.price)}</span>
               </div>
 
               <div className="d-flex flex-column flex-sm-row gap-3">
                 <button
                   type="button"
                   className="btn-gold"
-                  onClick={() => {
-                    addToCart(car.id)
-                    setAdded(true)
-                  }}
+                  onClick={() => addToCart(car.id)}
                 >
-                  <i className={added ? 'bi bi-check2' : 'bi bi-bag-plus'}></i>
-                  {added ? 'Added to Cart' : 'Add to Cart'}
+                  <i className="bi bi-bag-plus"></i>
+                  {inCart > 0 ? `In Cart (${inCart})` : 'Add to Cart'}
                 </button>
                 <Link to={`/enquiry?car=${car.id}`} className="btn-ghost">
                   Contact for Enquiry
@@ -156,15 +203,15 @@ function CarDetails() {
                 <div className="spec-grid">
                   <div className="spec-item">
                     <div className="spec-label">Engine</div>
-                    <div className="spec-value">{car.engine}</div>
+                    <div className="spec-value">{car.engine || '—'}</div>
                   </div>
                   <div className="spec-item">
                     <div className="spec-label">Power</div>
-                    <div className="spec-value">{car.power}</div>
+                    <div className="spec-value">{car.power || '—'}</div>
                   </div>
                   <div className="spec-item">
                     <div className="spec-label">0-100 km/h</div>
-                    <div className="spec-value">{car.acceleration}</div>
+                    <div className="spec-value">{car.acceleration || '—'}</div>
                   </div>
                   <div className="spec-item">
                     <div className="spec-label">Drivetrain</div>
@@ -204,7 +251,7 @@ function CarDetails() {
               <p className="section-text mb-4">{car.tagline}</p>
 
               <ul className="feature-list">
-                {car.features.map((feature) => (
+                {(car.features || []).map((feature) => (
                   <li key={feature}>
                     <i className="bi bi-check2-circle"></i>
                     <span>{feature}</span>

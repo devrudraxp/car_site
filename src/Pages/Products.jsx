@@ -1,49 +1,91 @@
-import { useState } from 'react'
+import { useEffect, useMemo, useState } from 'react'
 import { Link, useSearchParams } from 'react-router-dom'
-import cars from '../Data/cars'
 import CarCard from '../Components/CarCard'
 import CTA from '../Components/CTA'
-
-const categoryOptions = ['All', 'Hatchback', 'SUV', 'Sedan', 'Electric', 'MPV']
+import { useCars } from '../Context/CarsContext'
+import { formatPrice } from '../utils/format'
 
 function Products() {
+  const { cars, categories } = useCars()
   const [searchParams] = useSearchParams()
-  const startingCategory = searchParams.get('category') || 'All'
+
+  const categoryOptions = useMemo(
+    () => ['All', ...categories.map((category) => category.name)],
+    [categories],
+  )
+
+  const priceCeiling = useMemo(() => {
+    const highest = cars.reduce((max, car) => Math.max(max, car.price), 0)
+    return Math.max(50, Math.ceil(highest / 10) * 10)
+  }, [cars])
 
   const [search, setSearch] = useState('')
-  const [category, setCategory] = useState(startingCategory)
-  const [maxPrice, setMaxPrice] = useState(35)
+  const [category, setCategory] = useState('All')
+  const [maxPrice, setMaxPrice] = useState(priceCeiling)
   const [sortBy, setSortBy] = useState('popular')
 
-  const filteredCars = cars
-    .filter((car) => {
-      const matchesSearch =
-        car.name.toLowerCase().includes(search.toLowerCase()) ||
-        car.brand.toLowerCase().includes(search.toLowerCase())
-      const matchesCategory = category === 'All' || car.category === category
-      const matchesPrice = car.price <= maxPrice
-      return matchesSearch && matchesCategory && matchesPrice
-    })
-    .sort((a, b) => {
-      if (sortBy === 'price-low') return a.price - b.price
-      if (sortBy === 'price-high') return b.price - a.price
-      if (sortBy === 'newest') return b.year - a.year
-      return b.popularity - a.popularity
-    })
+  // Keep the slider ceiling in sync when the MySQL catalogue arrives.
+  useEffect(() => {
+    setMaxPrice(priceCeiling)
+  }, [priceCeiling])
+
+  // Read ?category=SUV (name or slug) from links on the home page.
+  useEffect(() => {
+    const raw = searchParams.get('category')
+    if (!raw) {
+      setCategory('All')
+      return
+    }
+    const match = categoryOptions.find(
+      (option) =>
+        option.toLowerCase() === raw.toLowerCase() ||
+        option.toLowerCase().replace(/[^a-z0-9]+/g, '-') === raw.toLowerCase(),
+    )
+    setCategory(match || 'All')
+  }, [searchParams, categoryOptions])
+
+  const filteredCars = useMemo(
+    () =>
+      cars
+        .filter((car) => {
+          const term = search.trim().toLowerCase()
+          const matchesSearch =
+            term === '' ||
+            car.name.toLowerCase().includes(term) ||
+            car.brand.toLowerCase().includes(term)
+          const matchesCategory = category === 'All' || car.category === category
+          const matchesPrice = car.price <= maxPrice
+          return matchesSearch && matchesCategory && matchesPrice
+        })
+        .sort((a, b) => {
+          if (sortBy === 'price-low') return a.price - b.price
+          if (sortBy === 'price-high') return b.price - a.price
+          if (sortBy === 'newest') return b.year - a.year
+          return b.popularity - a.popularity
+        }),
+    [cars, search, category, maxPrice, sortBy],
+  )
+
+  const premiumCars = useMemo(() => {
+    const premium = cars.filter(
+      (car) => car.category === 'Luxury' || car.category === 'Sports',
+    )
+    return (premium.length > 0 ? premium : [...cars].sort((a, b) => b.price - a.price)).slice(0, 4)
+  }, [cars])
 
   const resetFilters = () => {
     setSearch('')
     setCategory('All')
-    setMaxPrice(35)
+    setMaxPrice(priceCeiling)
     setSortBy('popular')
   }
 
   return (
-    <>
+    <div>
       <section
         className="page-hero animate-fade-in"
-        style={{ backgroundImage: "url('/images/terra-suv.jpg')" }}>
-
+        style={{ backgroundImage: 'url(/images/terra-suv.jpg)' }}
+      >
         <div className="container">
           <div className="breadcrumb-row">
             <Link to="/">Home</Link>
@@ -52,8 +94,8 @@ function Products() {
           </div>
           <h1 className="page-hero-title">The Collection</h1>
           <p className="page-hero-text">
-            Explore our full range of premium Indian cars. Use the filters to narrow
-            the list by body style, budget or name.
+            Explore our full range of premium cars. Use the filters to narrow the list
+            by body style, budget or name.
           </p>
         </div>
       </section>
@@ -80,20 +122,20 @@ function Products() {
 
               <div className="col-lg-4">
                 <label className="form-label" htmlFor="price-range">
-                  Maximum Price: ₹{maxPrice.toFixed(2)} Lakh
+                  Maximum Price: {formatPrice(maxPrice)}
                 </label>
                 <input
                   id="price-range"
                   type="range"
                   min="5"
-                  max="50"
-                  step="1"
+                  max={priceCeiling}
+                  step="5"
                   value={maxPrice}
                   onChange={(event) => setMaxPrice(Number(event.target.value))}
                 />
                 <div className="d-flex justify-content-between form-note">
-                  <span>₹5 Lakh</span>
-                  <span>₹50 Lakh</span>
+                  <span>{formatPrice(5)}</span>
+                  <span>{formatPrice(priceCeiling)}</span>
                 </div>
               </div>
 
@@ -111,38 +153,41 @@ function Products() {
                   <option value="newest">Newest First</option>
                 </select>
               </div>
+            </div>
 
-              <div className="col-12">
-                <label className="form-label">Category</label>
-                <div className="filter-pills">
-                  {categoryOptions.map((option) => (
-                    <button
-                      key={option}
-                      type="button"
-                      className={category === option ? 'filter-pill active' : 'filter-pill'}
-                      onClick={() => setCategory(option)}
-                    >
-                      {option}
-                    </button>
-                  ))}
-                </div>
+            <div className="col-12">
+              <label className="form-label">Category</label>
+              <div className="filter-pills">
+                {categoryOptions.map((option) => (
+                  <button
+                    key={option}
+                    type="button"
+                    className={category === option ? 'filter-pill active' : 'filter-pill'}
+                    onClick={() => setCategory(option)}
+                  >
+                    {option}
+                  </button>
+                ))}
               </div>
             </div>
+          </div>
 
-            <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4">
-              <span className="result-count">
-                Showing {filteredCars.length} of {cars.length} cars
-              </span>
-              <button type="button" className="btn-ghost btn-sm-gold" onClick={resetFilters}>
-                Reset Filters
-              </button>
-            </div>
+          <div className="d-flex flex-wrap align-items-center justify-content-between gap-3 mt-4">
+            <span className="result-count">
+              Showing {filteredCars.length} of {cars.length} cars
+            </span>
+            <button type="button" className="btn-ghost btn-sm-gold" onClick={resetFilters}>
+              Reset Filters
+            </button>
           </div>
 
           {filteredCars.length > 0 ? (
             <div className="row g-4">
               {filteredCars.map((car, index) => (
-                <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`} key={car.id}>
+                <div
+                  className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`}
+                  key={car.id}
+                >
                   <CarCard car={car} />
                 </div>
               ))}
@@ -159,115 +204,61 @@ function Products() {
               </button>
             </div>
           )}
-        </div>
-      </section>
 
-      <section className="section section-alt">
-        <div className="container">
-          <div className="section-head-center">
-            <span className="eyebrow">Featured Brands</span>
-            <h2 className="section-title">Premium Selections</h2>
-            <p className="section-text">
-              Explore our curated collection of luxury and premium vehicles from
-              top Indian and international brands.
-            </p>
-          </div>
-
-          <div className="row g-4 justify-content-center">
-            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-1`}>
-              <Link to="/products?category=Sedan" className="brand-tile">
-                <div className="brand-image-wrapper">
-                  <img
-                    src="/images/RollRoyal.jpeg"
-                    alt="Rolls-Royce Phantom"
-                    loading="lazy"
-                    width="400"
-                    height="300"
-                    onError={(event) => {
-                      event.target.src = '/images/urban-suv.jpg'
-                    }}
-                  />
-                  <div className="brand-overlay">
-                    <span className="brand-name">Rolls-Royce</span>
-                    <span className="brand-model">Phantom</span>
-                  </div>
+          {premiumCars.length > 0 && (
+            <section className="section section-alt">
+              <div className="container">
+                <div className="section-head-center">
+                  <span className="eyebrow">Featured Brands</span>
+                  <h2 className="section-title">Premium Selections</h2>
+                  <p className="section-text">
+                    Explore our curated collection of luxury and performance vehicles
+                    alongside India&apos;s most trusted brands.
+                  </p>
                 </div>
-              </Link>
-            </div>
 
-            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-2`}>
-              <Link to="/products?category=SUV" className="brand-tile">
-                <div className="brand-image-wrapper">
-                  <img
-                    src="/images/hyundia.jpeg"
-                    alt="Hyundai Venue"
-                    loading="lazy"
-                    width="400"
-                    height="300"
-                    onError={(event) => {
-                      event.target.src = '/images/urban-suv.jpg'
-                    }}
-                  />
-                  <div className="brand-overlay">
-                    <span className="brand-name">Hyundai</span>
-                    <span className="brand-model">Venue</span>
-                  </div>
+                <div className="row g-4 justify-content-center">
+                  {premiumCars.map((car, index) => (
+                    <div
+                      className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`}
+                      key={car.id}
+                    >
+                      <Link to={`/cars/${car.id}`} className="brand-tile">
+                        <div className="brand-image-wrapper">
+                          <img
+                            src={car.image}
+                            alt={`${car.brand} ${car.name}`}
+                            loading="lazy"
+                            width="400"
+                            height="300"
+                            onError={(event) => {
+                              event.target.src = '/images/urban-suv.jpg'
+                            }}
+                          />
+                          <div className="brand-overlay">
+                            <span className="brand-name">{car.brand}</span>
+                            <span className="brand-model">{car.name}</span>
+                          </div>
+                        </div>
+                      </Link>
+                    </div>
+                  ))}
                 </div>
-              </Link>
-            </div>
+              </div>
+            </section>
+          )}
 
-            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-3`}>
-              <Link to="/products?category=SUV" className="brand-tile">
-                <div className="brand-image-wrapper">
-                  <img
-                    src="/images/creata.jpeg"
-                    alt="Hyundai Creta"
-                    loading="lazy"
-                    width="400"
-                    height="300"
-                    onError={(event) => {
-                      event.target.src = '/images/urban-suv.jpg'
-                    }}
-                  />
-                  <div className="brand-overlay">
-                    <span className="brand-name">Hyundai</span>
-                    <span className="brand-model">Creta</span>
-                  </div>
-                </div>
-              </Link>
-            </div>
-
-            <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-4`}>
-              <Link to="/products?category=SUV" className="brand-tile">
-                <div className="brand-image-wrapper">
-                  <img
-                    src="/images/RangeRover.jpeg"
-                    alt="Range Rover"
-                    loading="lazy"
-                    width="400"
-                    height="300"
-                    onError={(event) => {
-                      event.target.src = '/images/urban-suv.jpg'
-                    }}
-                  />
-                  <div className="brand-overlay">
-                    <span className="brand-name">Range Rover</span>
-                    <span className="brand-model">Luxury SUV</span>
-                  </div>
-                </div>
-              </Link>
-            </div>
+          <div className="container mt-5">
+            <CTA
+              title="Cannot Decide? Let Us Help."
+              text="Tell us how you drive and what matters most. Our advisors will shortlist three cars that fit you perfectly."
+              buttonText="Talk to an Advisor"
+              buttonLink="/contact"
+            />
           </div>
         </div>
       </section>
-
-      <CTA
-        title="Cannot Decide? Let Us Help."
-        text="Tell us how you drive and what matters most. Our advisors will shortlist three cars that fit you perfectly."
-        buttonText="Talk to an Advisor"
-        buttonLink="/contact"
-      />
-    </>
+    </div>
   )
 }
 

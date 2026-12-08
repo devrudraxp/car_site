@@ -1,18 +1,8 @@
 import { Link } from 'react-router-dom'
-import cars from '../Data/cars'
 import CarCard from '../Components/CarCard'
 import CTA from '../Components/CTA'
-
-const categories = [
-  { name: 'Hatchback', image: '/images/city-hatch.jpg' },
-  { name: 'SUV', image: '/images/urban-suv.jpg' },
-  { name: 'Sedan', image: '/images/elegance-sedan.jpg' },
-  { name: 'Electric', image: '/images/aero-electric.jpg' },
-  { name: 'MPV', image: '/images/urban-suv.jpg' },
-].map((category) => ({
-  ...category,
-  count: cars.filter((car) => car.category === category.name).length,
-}))
+import HeroCarousel from '../Components/HeroCarousel'
+import { useCars } from '../Context/CarsContext'
 
 const whyChooseUs = [
   {
@@ -61,90 +51,18 @@ const servicesPreview = [
 ]
 
 function Home() {
+  const { cars, categories } = useCars()
+
+  // Top 4 by popularity for the featured grid.
   const featuredCars = [...cars]
     .sort((a, b) => b.popularity - a.popularity)
-    .slice(0, 3)
+    .slice(0, 4)
 
   return (
     <>
-      <section className="hero animate-fade-in"
-        style={{
-          backgroundImage: "url('/images/thunder-sports.jpg')",
-          backgroundSize: "cover",
-          backgroundPosition: "center",
-        }}
-      >
-        <div className="container">
-          <div className="row align-items-center g-5">
-            <div className="col-lg-6">
-              <span className="hero-eyebrow">Premium Indian cars, honestly priced</span>
+      <HeroCarousel />
 
-              <h1 className="hero-title">
-                Find the car that <span className="text-gold">fits your life.</span>
-              </h1>
-
-              <p className="hero-text">
-                Browse a hand-picked range of premium Indian cars, compare them side by
-                side and reserve your favourite in minutes. No pressure, no hidden
-                fees.
-              </p>
-
-              <div className="hero-actions">
-                <Link to="/products" className="btn-gold">
-                  Browse Cars <i className="bi bi-arrow-right"></i>
-                </Link>
-                <Link to="/contact" className="btn-ghost">
-                  Contact Us
-                </Link>
-              </div>
-
-              <div className="hero-points">
-                <span><i className="bi bi-check-circle"></i> 120-point inspection</span>
-                <span><i className="bi bi-check-circle"></i> Transparent pricing</span>
-                <span><i className="bi bi-check-circle"></i> Free home test drive</span>
-              </div>
-            </div>
-
-            <div className="col-lg-6">
-              <div className="hero-media">
-                <img
-                  src="/images/urban-suv.jpg"
-                  alt="Premium Indian SUV on a city road"
-                  className="hero-image"
-                  loading="eager"
-                  decoding="async"
-                  width="600"
-                  height="400"
-                />
-
-                <div className="hero-proof">
-                  <div className="hero-proof-avatars">
-                    <img src="/images/avatar-aarav.jpg" alt="Customer avatar Aarav" loading="lazy" width="44" height="44" />
-                    <img src="/images/avatar-sara.jpg" alt="Customer avatar Sara" loading="lazy" width="44" height="44" />
-                    <img src="/images/avatar-rohan.jpg" alt="Customer avatar Rohan" loading="lazy" width="44" height="44" />
-                    <img src="/images/avatar-ananya.jpg" alt="Customer avatar Ananya" loading="lazy" width="44" height="44" />
-                    <img src="/images/avatar-meera.jpg" alt="Customer avatar Meera" loading="lazy" width="44" height="44" />
-                    <img src="/images/avatar-vikram.jpg" alt="Customer avatar Vikram" loading="lazy" width="44" height="44" />
-                  </div>
-                  <div className="hero-proof-text">
-                    <span className="stars">
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                      <i className="bi bi-star-fill"></i>
-                    </span>
-                    <strong>4.9 / 5 from 1,200+ buyers</strong>
-                    Delivered across Pune since 2012
-                  </div>
-                </div>
-              </div>
-            </div>
-          </div>
-        </div>
-      </section>
-
-      <section className="section">
+      <section className="section reveal">
         <div className="container">
           <div className="row align-items-end mb-5">
             <div className="col-lg-8">
@@ -168,7 +86,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="section section-alt">
+      <section className="section section-alt reveal">
         <div className="container">
           <div className="section-head-center">
             <span className="eyebrow">Browse by Type</span>
@@ -181,12 +99,19 @@ function Home() {
 
           <div className="row g-4 justify-content-center">
             {categories.map((category, index) => (
-              <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${index + 1}`} key={category.name}>
+              <div className={`col-lg-4 col-md-6 animate-fade-in-up stagger-${(index % 4) + 1}`} key={category.name}>
                 <Link
-                  to={`/products?category=${category.name}`}
+                  to={`/products?category=${encodeURIComponent(category.name)}`}
                   className="category-tile"
                 >
-                  <img src={category.image} alt={`${category.name} cars`} loading="lazy" />
+                  <img
+                    src={category.image}
+                    alt={`${category.name} cars`}
+                    loading="lazy"
+                    onError={(event) => {
+                      event.target.src = '/images/urban-suv.jpg'
+                    }}
+                  />
                   <div className="category-tile-content">
                     <span className="category-name">{category.name}</span>
                     <span className="category-count">
@@ -201,17 +126,17 @@ function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section reveal">
         <div className="container">
           <div className="row g-5 align-items-center">
             <div className="col-lg-6">
-                <img
-                  src="/images/interior.jpg"
-                  alt="CAR CONCEPT showroom interior"
-                  className="w-100"
-                  style={{ border: '1px solid var(--border)' }}
-                  loading="lazy"
-                />
+              <img
+                src="/images/interior.jpg"
+                alt="CAR CONCEPT showroom interior"
+                className="w-100"
+                style={{ border: '1px solid var(--border)' }}
+                loading="lazy"
+              />
             </div>
 
             <div className="col-lg-6">
@@ -224,6 +149,13 @@ function Home() {
               <p className="section-text mb-4">
                 We built CAR CONCEPT because buying a car should feel exciting, not
                 exhausting. No pressure, no guesswork, just honest guidance.
+              </p>
+
+              <p className="section-text mb-4">
+                Today our showroom houses a curated collection of SUVs, sedans, hatchbacks
+                and electric vehicles from India's most trusted manufacturers.
+                The collection has grown, but the idea has not changed. Every person who
+                walks through our doors is treated like a guest, not a target.
               </p>
 
               <div className="row g-4">
@@ -242,7 +174,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="stats-row">
+      <section className="stats-row reveal">
         <div className="container">
           <div className="row g-4 text-center">
             <div className="col-6 col-lg-3">
@@ -265,7 +197,7 @@ function Home() {
         </div>
       </section>
 
-      <section className="section">
+      <section className="section reveal">
         <div className="container">
           <div className="row g-5 align-items-center">
             <div className="col-lg-6">

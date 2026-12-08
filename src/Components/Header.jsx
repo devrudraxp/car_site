@@ -32,6 +32,7 @@ function Header() {
 
   return (
     <header className={scrolled ? 'site-header scrolled' : 'site-header'}>
+
       <div className="container">
         <div className="nav-inner">
           <Link to="/" className="logo">
